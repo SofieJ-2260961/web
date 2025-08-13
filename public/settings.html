@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instellingen</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.css">
+</head>
+<body>
+  <div id="sidebar-container"></div>
+  <main>
+    <div class="container mt-4">
+      <h2>Instellingen</h2>
+      <form id="settings-form" class="mb-4">
+        <div class="mb-3">
+          <label class="form-label">Nieuw wachtwoord</label>
+          <input type="password" class="form-control" id="new-password" name="new-password" autocomplete="new-password">
+        </div>
+        <button type="submit" class="w-100">Opslaan</button>
+      </form>
+      <hr>
+      <button id="delete-account-btn" class="btn btn-danger">Account verwijderen</button>
+    </div>
+  </main>
+  <script src="js/sidebar.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

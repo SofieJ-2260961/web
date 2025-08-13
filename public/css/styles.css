@@ -1,0 +1,250 @@
+body {
+  display: flex;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+}
+
+.container {
+  flex: 1;
+  max-width: 100%;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(128, 138, 192, 0.1);
+}
+
+@media (max-width: 768px) {
+  .container {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+h1 {
+  text-align: center;
+  color: #343a40;
+}
+
+form {
+  margin-bottom: 20px;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+}
+
+form label {
+  display: block;
+  margin: 10px 0;
+}
+
+form button {
+  width: 100%;
+  padding: 10px;
+  background-color: #526d8a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #3d5064;
+}
+
+#expenses-list {
+  min-height: 400px;
+  padding: 1rem;
+  overflow-y: auto; 
+}
+
+@media (max-width: 576px) {
+  #expenses-list {
+    min-height: 250px;
+    padding: 0.5rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .full-height-card {
+    height: calc(100vh - 48px);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+  }
+  .full-height-card .card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  #expenses-list {
+    flex: 1 1 auto;
+    overflow-y: auto;
+  }
+}
+
+#expenses-list li {
+  padding: 10px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+#expenses-list li:last-child {
+  border-bottom: none;
+}
+
+#expenses-list button {
+  background-color: #494949;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#expenses-list button:hover {
+  background-color: #7e7d7d;
+}
+
+.sidebar {
+  width: 220px;
+  background-color: #343a40;
+  color: white;
+  flex-shrink: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    min-height: unset;
+    flex-direction: row;
+    overflow-x: auto;
+    position: static;
+  }
+  .sidebar a {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 1rem;
+  }
+  main, .container {
+    padding: 10px;
+  }
+}
+
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 12px 16px;
+}
+
+.sidebar a:hover {
+  background-color: #495057;
+}
+
+.content {
+  flex-grow: 1;
+  padding: 20px;
+}
+
+main {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+.card {
+  min-height: 120px; 
+}
+
+@media (min-width: 768px) {
+  .card {
+    min-height: 140px;
+  }
+}
+
+.expense-card {
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  min-height: unset;
+}
+.expense-card .card-body {
+  padding: 0.5rem 0.75rem;
+}
+.expense-actions .btn {
+  padding: 0.15rem 0.3rem;
+  font-size: 1rem;
+}
+.card-title, .card-subtitle {
+  margin-bottom: 0.2rem;
+}
+
+.expense-actions .bi {
+  color: #d3d0d0;
+  font-size: 1.2rem;
+  vertical-align: middle;
+  transition: color 0.2s;
+}
+.expense-actions .bi:hover {
+  color: #ffffff;
+}
+.btn-link {
+  text-decoration: none;
+}
+.btn-link[data-action="increase"], 
+.btn-link[data-action="delete"] {
+  font-size: 1.3rem;
+  padding: 0.2rem 0.4rem;
+  color: #65c799; /* plusje groen */
+}
+
+.btn-link[data-action="delete"] {
+  color: #e4818b; /* vuilbakje rood */
+}
+
+.btn-link[data-action="increase"]:hover {
+  color: #2d8046;
+}
+
+.btn-link[data-action="delete"]:hover {
+  color: #aa5a62;
+}
+
+td > .btn-link {
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#expensesChart, #monthlyChart {
+  margin-bottom: 2.5rem;
+}

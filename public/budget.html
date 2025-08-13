@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budgetbeheer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<!-- Modal voor budget verhogen -->
+<div class="modal fade" id="increaseBudgetModal" tabindex="-1" aria-labelledby="increaseBudgetModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content" id="increase-budget-form">
+      <div class="modal-header">
+        <h5 class="modal-title" id="increaseBudgetModalLabel">Budget verhogen</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="budget_id" id="increase-budget-id">
+        <div class="mb-3">
+          <label for="increase-amount" class="form-label">Bedrag (€)</label>
+          <input type="number" class="form-control" name="increase-amount" id="increase-amount" step="0.01" min="0.01" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuleren</button>
+        <button type="submit" class="btn btn-success">Verhogen</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<body>
+  <div id="sidebar-container"></div>
+  <main>
+  <div class="container-fluid">
+    <div class="row flex-lg-nowrap">
+      <!-- Formulier links -->
+      <div class="col-12 col-lg-4 mb-4">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="mb-4">Budget instellen</h2>
+            <form id="budget-form">
+              <div class="mb-3">
+                <label class="form-label">Categorie</label>
+                <input type="text" id="category" name="category" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Budgetlimiet (€)</label>
+                <input type="number" id="limit" name="limit" class="form-control" step="0.01" required>
+              </div>
+              <button class="w-100" type="submit">Budget instellen</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <!-- Budgetten rechts -->
+      <div class="col-12 col-lg-8">
+        <div class="card full-height-card">
+          <div class="card-body">
+            <h2>Mijn budgetten</h2>
+            <table class="table table-bordered align-middle">
+              <thead>
+                <tr>
+                  <th>Categorie</th>
+                  <th>Limiet (€)</th>
+                  <th>Over (€)</th>
+                  <th style="width: 110px;">Acties</th>
+                </tr>
+              </thead>
+              <tbody id="budget-list"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+  <script src="js/sidebar.js"></script>
+  <script src="js/budget.js"></script>
+</body>
+</html>
